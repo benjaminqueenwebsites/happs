@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Sign In | Happ's Luncheonette CMS</title>
+  <link rel="icon" href="/assets/images/happs-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="login-page" data-auth-page="login">
+  <main class="login-card">
+    <div class="login-brand">
+      <img src="/assets/images/happs-logo.svg" alt="Happ's Luncheonette, Since 1962">
+      <h1>Owner Content Manager</h1>
+      <p>Sign in to manage menu items, hours, photos, and promotions.</p>
+    </div>
+
+    <div id="auth-alert" class="alert alert-error hidden" role="alert"></div>
+    <div id="auth-success" class="alert alert-success hidden" role="status"></div>
+
+    <form id="login-form" class="form-stack">
+      <div class="field">
+        <label for="login-email">Email Address</label>
+        <input id="login-email" type="email" autocomplete="username" required placeholder="owner@example.com">
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+      </div>
+      <button id="login-submit" class="btn btn-primary btn-block" type="submit">Sign In to CMS</button>
+    </form>
+
+    <details class="setup-accordion">
+      <summary>First-Time Setup (Create Initial Owner Account)</summary>
+      <p class="help-text">Only works if zero users exist and the developer configured <code>SETUP_SECRET</code> in Cloudflare.</p>
+      <form id="bootstrap-form" class="form-stack">
+        <div class="field">
+          <label for="boot-secret">Developer Setup Secret</label>
+          <input id="boot-secret" type="password" required>
+        </div>
+        <div class="field">
+          <label for="boot-name">Owner Name</label>
+          <input id="boot-name" type="text" required placeholder="Happ Family">
+        </div>
+        <div class="field">
+          <label for="boot-email">Owner Email</label>
+          <input id="boot-email" type="email" required placeholder="owner@example.com">
+        </div>
+        <div class="field">
+          <label for="boot-password">New Password (min 10 characters)</label>
+          <input id="boot-password" type="password" minlength="10" required>
+        </div>
+        <button class="btn btn-secondary btn-block" type="submit">Create Initial Owner</button>
+      </form>
+    </details>
+
+    <div class="login-footer">
+      <a href="/">← Back to Public Website</a>
+    </div>
+  </main>
+
+  <script src="/assets/js/auth.js"></script>
+</body>
+</html>

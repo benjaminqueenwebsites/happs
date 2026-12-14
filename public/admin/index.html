@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner CMS | Happ's Luncheonette</title>
+  <link rel="icon" href="/assets/images/happs-logo.svg">
+</head>
+<body>
+  <p style="font-family: sans-serif; padding: 2rem;">Checking session...</p>
+  <script>
+    fetch('/api/auth/me', { cache: 'no-store' })
+      .then((r) => {
+        window.location.replace(r.ok ? '/admin/dashboard.html' : '/admin/login.html');
+      })
+      .catch(() => {
+        window.location.replace('/admin/login.html');
+      });
+  </script>
+</body>
+</html>

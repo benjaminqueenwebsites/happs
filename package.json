@@ -1,0 +1,14 @@
+{
+  "name": "happs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public website and owner CMS for Happ's Luncheonette (Philadelphia, PA)",
+  "scripts": {
+    "dev": "wrangler pages dev ./public --compatibility-date=2026-12-14",
+    "db:migrate:local": "wrangler d1 migrations apply happs-cms-db --local",
+    "create-owner": "node scripts/create-owner.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

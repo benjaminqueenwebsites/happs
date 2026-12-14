@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner CMS Dashboard | Happ's Luncheonette</title>
+  <link rel="icon" href="/assets/images/happs-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-shell" data-auth-page="dashboard">
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <aside id="admin-sidebar" class="admin-sidebar">
+    <div class="sidebar-brand">
+      <img src="/assets/images/happs-logo.svg" alt="Happ's Luncheonette">
+      <div>
+        <strong id="sidebar-biz-name">Happ's Luncheonette</strong>
+        <span>Owner CMS</span>
+      </div>
+    </div>
+
+    <nav id="admin-nav" class="sidebar-nav" aria-label="CMS Sections">
+      <button type="button" class="admin-nav-btn is-active" data-section="dashboard">Dashboard</button>
+      <button type="button" class="admin-nav-btn" data-section="business">Business Information</button>
+      <button type="button" class="admin-nav-btn" data-section="homepage">Homepage</button>
+      <button type="button" class="admin-nav-btn" data-section="menu">Menu Management</button>
+      <button type="button" class="admin-nav-btn" data-section="promotions">Promotions &amp; Specials</button>
+      <button type="button" class="admin-nav-btn" data-section="media">Photos &amp; Media</button>
+      <button type="button" class="admin-nav-btn" data-section="about">About &amp; Family Story</button>
+      <button type="button" class="admin-nav-btn" data-section="contact">Contact &amp; Location</button>
+      <button type="button" class="admin-nav-btn" data-section="pages">Website Pages</button>
+      <button type="button" class="admin-nav-btn" data-section="settings">Website Settings</button>
+      <button type="button" class="admin-nav-btn" data-section="publishing">Publishing &amp; History</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p class="signed-in-as">Signed in as <strong id="top-user-name">Owner</strong></p>
+      <button id="btn-logout" type="button" class="btn btn-outline-light btn-sm btn-block">Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="admin-main-wrap">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="admin-menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Open menu">☰</button>
+        <div>
+          <h1 id="top-section-title" class="topbar-title">Dashboard</h1>
+          <span id="status-pill" class="status-pill">Loading...</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a class="btn btn-outline btn-sm" href="/" target="_blank" rel="noopener noreferrer">View Live Site</a>
+        <button id="btn-top-preview" class="btn btn-secondary btn-sm" type="button">Preview Draft</button>
+        <button id="btn-top-save" class="btn btn-outline btn-sm" type="button">Save Draft</button>
+        <button id="btn-top-publish" class="btn btn-gold btn-sm" type="button">Publish Live</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <!-- 1. DASHBOARD -->
+      <section id="sec-dashboard" class="admin-panel is-active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Website Status</span>
+            <strong id="dash-status-text" class="stat-value">Published</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Last Published</span>
+            <strong id="dash-last-published" class="stat-value-sm">—</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Draft Status</span>
+            <strong id="dash-draft-indicator" class="stat-value-sm">Up to date</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Menu &amp; Media</span>
+            <strong id="dash-counts" class="stat-value-sm">—</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Quick Links</h2>
+          <div class="quick-links-grid">
+            <button type="button" class="quick-link-card" data-goto="menu"><strong>Edit Menu &amp; Prices</strong><span>Add items, update prices, mark sold out</span></button>
+            <button type="button" class="quick-link-card" data-goto="promotions"><strong>Manage Specials</strong><span>Daily, weekly, and seasonal specials</span></button>
+            <button type="button" class="quick-link-card" data-goto="business"><strong>Hours &amp; Business Info</strong><span>Update daily hours or holiday closings</span></button>
+            <button type="button" class="quick-link-card" data-goto="media"><strong>Upload Photos</strong><span>Food photos, banners, and logo</span></button>
+            <button type="button" class="quick-link-card" data-goto="contact"><strong>Grubhub &amp; Location</strong><span>Update ordering URL and directions</span></button>
+            <button type="button" class="quick-link-card" data-goto="publishing"><strong>Publish &amp; Restore</strong><span>Preview changes or restore older versions</span></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Recent Changes</h2>
+          <ul id="dash-recent-logs" class="audit-list"></ul>
+        </div>
+      </section>
+
+      <!-- 2. BUSINESS INFORMATION -->
+      <section id="sec-business" class="admin-panel">
+        <div class="card">
+          <h2>Business Identity &amp; Logo</h2>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="biz-name">Business Name</label>
+              <input id="biz-name" type="text">
+            </div>
+            <div class="field">
+              <label for="biz-tagline">Tagline / Established Label</label>
+              <input id="biz-tagline" type="text">
+            </div>
+            <div class="field">
+              <label for="biz-phone">Phone Number</label>
+              <input id="biz-phone" type="text">
+            </div>
+            <div class="field">
+              <label for="biz-email">Public Email Address (optional)</label>
+              <input id="biz-email" type="email">
+            </div>
+            <div class="field">
+              <label for="biz-address1">Street Address</label>
+              <input id="biz-address1" type="text">
+            </div>
+            <div class="field">
+              <label for="biz-city-state-zip">City, State &amp; ZIP</label>
+              <input id="biz-city-state-zip" type="text">
+            </div>
+          </div>
+
+          <div class="field-media-row">
+            <img id="biz-logo-preview" class="thumb-preview" src="/assets/images/happs-logo.svg" alt="Logo preview">
+            <div class="field flex-1">
+              <label for="biz-logo-url">Logo URL</label>
+              <div class="input-with-btn">
+                <input id="biz-logo-url" type="text">
+                <button type="button" class="btn btn-secondary btn-sm js-pick-media" data-target="biz-logo-url" data-preview="biz-logo-preview">Choose / Upload Logo</button>
+              </div>
+              <label for="biz-logo-alt" style="margin-top:0.5rem;">Logo Alt Text</label>
+              <input id="biz-logo-alt" type="text">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Weekly Business Hours</h2>
+          <div id="biz-hours-body" class="hours-editor"></div>
+          <hr class="sep">
+          <h3>Holiday Hours Announcement</h3>
+          <label class="check-row"><input id="biz-holiday-enabled" type="checkbox"> Show Holiday Hours Notice on website</label>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="biz-holiday-title">Holiday Notice Title</label>
+              <input id="biz-holiday-title" type="text">
+            </div>
+            <div class="field">
+              <label for="biz-holiday-note">Holiday Hours Details</label>
+              <input id="biz-holiday-note" type="text" placeholder="e.g., Closed Thanksgiving Day">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Google Maps &amp; Social Media Links</h2>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="biz-directions-url">Google Maps Directions Link</label>
+              <input id="biz-directions-url" type="url">
+            </div>
+            <div class="field">
+              <label for="biz-maps-embed-url">Google Maps Embed URL</label>
+              <input id="biz-maps-embed-url" type="url">
+            </div>
+            <div class="field"><label for="biz-social-ig">Instagram URL</label><input id="biz-social-ig" type="url"></div>
+            <div class="field"><label for="biz-social-fb">Facebook URL</label><input id="biz-social-fb" type="url"></div>
+            <div class="field"><label for="biz-social-tt">TikTok URL</label><input id="biz-social-tt" type="url"></div>
+            <div class="field"><label for="biz-social-yelp">Yelp URL</label><input id="biz-social-yelp" type="url"></div>
+          </div>
+          <div class="panel-actions">
+            <button id="btn-save-business" type="button" class="btn btn-primary">Save Business Info Draft</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HOMEPAGE -->
+      <section id="sec-homepage" class="admin-panel">
+        <div class="card">
+          <h2>Homepage Hero &amp; Call-to-Action Text</h2>
+          <div class="form-stack">
+            <div class="field"><label for="hp-eyebrow">Top Eyebrow Text</label><input id="hp-eyebrow" type="text"></div>
+            <div class="field"><label for="hp-headline">Main Headline</label><input id="hp-headline" type="text"></div>
+            <div class="field"><label for="hp-description">Homepage Description</label><textarea id="hp-description" rows="3"></textarea></div>
+          </div>
+          <div class="form-grid-2" style="margin-top:1rem;">
+            <div class="field"><label for="hp-cta-order">Order Button Label</label><input id="hp-cta-order" type="text"></div>
+            <div class="field"><label for="hp-cta-menu">Menu Button Label</label><input id="hp-cta-menu" type="text"></div>
+            <div class="field"><label for="hp-cta-directions">Directions Button Label</label><input id="hp-cta-directions" type="text"></div>
+            <div class="field"><label for="hp-cta-call">Call Button Label</label><input id="hp-cta-call" type="text"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Homepage Photos &amp; Section Headings</h2>
+          <div class="field-media-row">
+            <img id="hp-hero-image-preview" class="thumb-preview" src="/assets/images/happs-logo.svg" alt="Hero preview">
+            <div class="field flex-1">
+              <label for="hp-hero-image-url">Hero Featured Photograph (leave blank to show classic Happ's emblem card)</label>
+              <div class="input-with-btn">
+                <input id="hp-hero-image-url" type="text">
+                <button type="button" class="btn btn-secondary btn-sm js-pick-media" data-target="hp-hero-image-url" data-preview="hp-hero-image-preview">Choose / Upload</button>
+              </div>
+              <label for="hp-hero-image-caption" style="margin-top:0.5rem;">Hero Photo Caption</label>
+              <input id="hp-hero-image-caption" type="text">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:1rem;">
+            <label for="hp-bg-image-url">Hero Background Image (optional subtle backdrop)</label>
+            <div class="input-with-btn">
+              <input id="hp-bg-image-url" type="text">
+              <button type="button" class="btn btn-secondary btn-sm js-pick-media" data-target="hp-bg-image-url">Choose / Upload</button>
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-top:1rem;">
+            <div class="field"><label for="hp-promo-heading">Promotions Section Heading</label><input id="hp-promo-heading" type="text"></div>
+            <div class="field"><label for="hp-featured-heading">Featured Menu Heading</label><input id="hp-featured-heading" type="text"></div>
+            <div class="field"><label for="hp-featured-subheading">Featured Menu Subheading</label><input id="hp-featured-subheading" type="text"></div>
+            <div class="field"><label for="hp-gallery-heading">Gallery Heading</label><input id="hp-gallery-heading" type="text"></div>
+            <div class="field"><label for="hp-gallery-subheading">Gallery Subheading</label><input id="hp-gallery-subheading" type="text"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Featured Photographs &amp; Featured Menu Items</h2>
+          <p class="help-text">Choose gallery photos to highlight on the homepage, or upload images with role <code>Gallery</code> in Photos &amp; Media.</p>
+          <div id="hp-featured-photos-list" class="stack-list"></div>
+          <button id="btn-hp-add-photo" type="button" class="btn btn-secondary btn-sm" style="margin-top:0.75rem;">+ Add Featured Photo</button>
+
+          <hr class="sep">
+          <h3>Quick Toggle: Featured Menu Items on Homepage</h3>
+          <div id="hp-featured-items-list" class="checkbox-grid"></div>
+
+          <div class="panel-actions">
+            <button id="btn-save-homepage" type="button" class="btn btn-primary">Save Homepage Draft</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MENU MANAGEMENT -->
+      <section id="sec-menu" class="admin-panel">
+        <div class="card">
+          <h2>Menu Categories</h2>
+          <div class="form-grid-3">
+            <input id="cat-edit-id" type="hidden">
+            <div class="field"><label for="cat-name">Category Name</label><input id="cat-name" type="text" placeholder="e.g., Sides & Drinks"></div>
+            <div class="field"><label for="cat-desc">Description</label><input id="cat-desc" type="text" placeholder="Short category note"></div>
+            <div class="field" style="justify-content:flex-end;">
+              <label class="check-row"><input id="cat-visible" type="checkbox" checked> Visible on Menu</label>
+              <div class="btn-row">
+                <button id="btn-save-cat" type="button" class="btn btn-primary btn-sm">Save Category</button>
+                <button id="btn-reset-cat" type="button" class="btn btn-outline btn-sm">Clear</button>
+              </div>
+            </div>
+          </div>
+          <div id="menu-categories-list" class="stack-list" style="margin-top:1rem;"></div>
+        </div>
+
+        <div class="card">
+          <h2 id="item-form-heading">Add / Edit Menu Item</h2>
+          <input id="item-edit-id" type="hidden">
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="item-category">Category</label>
+              <select id="item-category"></select>
+            </div>
+            <div class="field">
+              <label for="item-name">Item Name</label>
+              <input id="item-name" type="text" placeholder="e.g., Pork Roll, Egg & Cheese">
+            </div>
+            <div class="field">
+              <label for="item-price">Price ($)</label>
+              <input id="item-price" type="text" placeholder="6.75">
+            </div>
+          </div>
+          <div class="field" style="margin-top:0.75rem;">
+            <label for="item-desc">Description</label>
+            <textarea id="item-desc" rows="2" placeholder="Ingredients, roll type, toppings..."></textarea>
+          </div>
+
+          <div class="field-media-row" style="margin-top:0.75rem;">
+            <img id="item-image-preview" class="thumb-preview" src="/assets/images/happs-logo.svg" alt="Item photo preview">
+            <div class="field flex-1">
+              <label for="item-image-url">Food Photo (optional)</label>
+              <div class="input-with-btn">
+                <input id="item-image-url" type="text">
+                <button type="button" class="btn btn-secondary btn-sm js-pick-media" data-target="item-image-url" data-preview="item-image-preview">Choose / Upload Photo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-top:0.75rem;">
+            <div>
+              <span class="field-label">Status &amp; Highlights</span>
+              <label class="check-row"><input id="item-available" type="checkbox" checked> Available to Order</label>
+              <label class="check-row"><input id="item-featured" type="checkbox"> Feature on Homepage</label>
+              <label class="check-row"><input id="item-special" type="checkbox"> Mark as Daily / Weekly Special</label>
+              <div class="field" style="margin-top:0.4rem;">
+                <label for="item-special-badge">Special Badge Label (optional)</label>
+                <input id="item-special-badge" type="text" placeholder="e.g., Friday Special">
+              </div>
+            </div>
+            <div>
+              <span class="field-label">Dietary &amp; Menu Labels</span>
+              <div id="item-dietary-checks" class="checkbox-grid">
+                <label class="check-row"><input type="checkbox" value="House Favorite"> House Favorite</label>
+                <label class="check-row"><input type="checkbox" value="Vegetarian"> Vegetarian</label>
+                <label class="check-row"><input type="checkbox" value="Spicy"> Spicy</label>
+                <label class="check-row"><input type="checkbox" value="Gluten-Free Option"> Gluten-Free Option</label>
+                <label class="check-row"><input type="checkbox" value="Dairy-Free"> Dairy-Free</label>
+              </div>
+              <div class="field" style="margin-top:0.4rem;">
+                <label for="item-dietary-custom">Extra Labels (comma-separated)</label>
+                <input id="item-dietary-custom" type="text" placeholder="e.g., Served All Day">
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-actions">
+            <button id="btn-save-item" type="button" class="btn btn-primary">Save Menu Item</button>
+            <button id="btn-reset-item" type="button" class="btn btn-outline">Cancel / Clear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top-bar">
+            <h2>All Menu Items</h2>
+            <div class="filter-bar">
+              <select id="menu-filter-category"><option value="">All Categories</option></select>
+              <input id="menu-search" type="search" placeholder="Search items...">
+            </div>
+          </div>
+          <div id="menu-items-list" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. PROMOTIONS -->
+      <section id="sec-promotions" class="admin-panel">
+        <div class="card">
+          <h2>Add / Edit Promotion or Special</h2>
+          <input id="promo-edit-id" type="hidden">
+          <div class="form-grid-3">
+            <div class="field"><label for="promo-title">Title</label><input id="promo-title" type="text" placeholder="e.g., Early Bird Griddle Special"></div>
+            <div class="field">
+              <label for="promo-type">Promotion Type</label>
+              <select id="promo-type">
+                <option value="daily_special">Daily Special</option>
+                <option value="weekly_special">Weekly Special</option>
+                <option value="seasonal">Seasonal Promotion</option>
+                <option value="limited_time">Limited-Time Offer</option>
+                <option value="holiday">Holiday Announcement</option>
+                <option value="event">Upcoming Event</option>
+              </select>
+            </div>
+            <div class="field"><label for="promo-badge">Badge Text</label><input id="promo-badge" type="text" placeholder="e.g., Weekend Special"></div>
+          </div>
+          <div class="form-grid-3" style="margin-top:0.75rem;">
+            <div class="field"><label for="promo-price-note">Price or Schedule Note</label><input id="promo-price-note" type="text" placeholder="e.g., $9.99 or 8 AM – 11 AM"></div>
+            <div class="field"><label for="promo-starts">Start Date (optional)</label><input id="promo-starts" type="date"></div>
+            <div class="field"><label for="promo-expires">Expiration Date (optional)</label><input id="promo-expires" type="date"></div>
+          </div>
+          <div class="field" style="margin-top:0.75rem;">
+            <label for="promo-desc">Description</label>
+            <textarea id="promo-desc" rows="2"></textarea>
+          </div>
+          <div class="field-media-row" style="margin-top:0.75rem;">
+            <img id="promo-image-preview" class="thumb-preview" src="/assets/images/happs-logo.svg" alt="Promo image">
+            <div class="field flex-1">
+              <label for="promo-image-url">Promotion Image (optional)</label>
+              <div class="input-with-btn">
+                <input id="promo-image-url" type="text">
+                <button type="button" class="btn btn-secondary btn-sm js-pick-media" data-target="promo-image-url" data-preview="promo-image-preview">Choose / Upload</button>
+              </div>
+            </div>
+          </div>
+          <div class="check-inline-row" style="margin-top:0.75rem;">
+            <label class="check-row"><input id="promo-active" type="checkbox" checked> Active</label>
+            <label class="check-row"><input id="promo-home" type="checkbox" checked> Show on Homepage</label>
+            <label class="check-row"><input id="promo-menu" type="checkbox" checked> Show on Menu Page</label>
+          </div>
+          <div class="panel-actions">
+            <button id="btn-save-promo" type="button" class="btn btn-primary">Save Promotion</button>
+            <button id="btn-reset-promo" type="button" class="btn btn-outline">Clear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Current Promotions &amp; Announcements</h2>
+          <div id="promotions-list" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- 6. PHOTOS & MEDIA -->
+      <section id="sec-media" class="admin-panel">
+        <div class="card">
+          <h2>Upload New Photograph or Logo</h2>
+          <form id="media-upload-form" class="form-grid-2">
+            <div class="field">
+              <label for="media-file-input">Image File (JPG, PNG, WebP, GIF, SVG, ICO — max 8 MB)</label>
+              <input id="media-file-input" type="file" accept="image/*" required>
+            </div>
+            <div class="field">
+              <label for="media-upload-role">Image Role</label>
+              <select id="media-upload-role">
+                <option value="gallery">Gallery / Luncheonette Photo</option>
+                <option value="food">Food / Menu Photo</option>
+                <option value="hero_banner">Homepage / Page Banner</option>
+                <option value="about">Family / About Photo</option>
+                <option value="logo">Logo</option>
+                <option value="favicon">Favicon</option>
+              </select>
+            </div>
+            <div class="field"><label for="media-upload-title">Title</label><input id="media-upload-title" type="text" placeholder="e.g., Cheesesteak on the grill"></div>
+            <div class="field"><label for="media-upload-caption">Caption</label><input id="media-upload-caption" type="text" placeholder="Optional caption shown on website"></div>
+            <div class="field"><label for="media-upload-alt">Accessibility Alt Text</label><input id="media-upload-alt" type="text" placeholder="Describe the photo"></div>
+            <div class="field" style="justify-content:flex-end;">
+              <button id="btn-upload-media" type="submit" class="btn btn-primary">Upload to Media Library</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-top-bar">
+            <h2>Media Library</h2>
+            <select id="media-filter-role">
+              <option value="">All Roles</option>
+              <option value="gallery">Gallery</option>
+              <option value="food">Food</option>
+              <option value="hero_banner">Hero / Banner</option>
+              <option value="about">About</option>
+              <option value="logo">Logo</option>
+              <option value="favicon">Favicon</option>
+            </select>
+          </div>
+          <input id="media-replace-file-input" type="file" accept="image/*" class="hidden">
+          <div id="media-grid" class="media-grid"></div>
+        </div>
+      </section>
+
+      <!-- 7. ABOUT -->
+      <section id="sec-about" class="admin-panel">
+        <div class="card">
+          <h2>Family History &amp; About Section</h2>
+          <div class="form-grid-2">
+            <div class="field"><label for="about-eyebrow">Section Eyebrow</label><input id="about-eyebrow" type="text"></div>
+            <div class="field"><label for="about-heading">Section Heading</label><input id="about-heading" type="text"></div>
+          </div>
+          <div class="field" style="margin-top:0.75rem;"><label for="about-lead">Lead Paragraph</label><textarea id="about-lead" rows="2"></textarea></div>
+          <div class="field" style="margin-top:0.75rem;"><label for="about-story">Full Family Story</label><textarea id="about-story" rows="4"></textarea></div>
+          <div class="field" style="margin-top:0.75rem;"><label for="about-desc">About Us Summary Line</label><input id="about-desc" type="text"></div>
+
+          <div class="field-media-row" style="margin-top:1rem;">
+            <img id="about-image-preview" class="thumb-preview" src="/assets/images/happs-logo.svg" alt="About photo">
+            <div class="field flex-1">
+              <label for="about-image-url">About Featured Image (optional)</label>
+              <div class="input-with-btn">
+                <input id="about-image-url" type="text">
+                <button type="button" class="btn btn-secondary btn-sm js-pick-media" data-target="about-image-url" data-preview="about-image-preview">Choose / Upload</button>
+              </div>
+              <label for="about-image-caption" style="margin-top:0.5rem;">Featured Image Caption</label>
+              <input id="about-image-caption" type="text">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Owner &amp; Staff Biographies</h2>
+          <div id="about-bios-list" class="stack-list"></div>
+          <button id="btn-add-bio" type="button" class="btn btn-secondary btn-sm" style="margin-top:0.75rem;">+ Add Bio Card</button>
+          <div class="panel-actions">
+            <button id="btn-save-about" type="button" class="btn btn-primary">Save About Section Draft</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CONTACT & LOCATION -->
+      <section id="sec-contact" class="admin-panel">
+        <div class="card">
+          <h2>Contact, Location &amp; Grubhub Ordering Link</h2>
+          <div class="form-grid-2">
+            <div class="field"><label for="contact-phone">Phone Number</label><input id="contact-phone" type="text"></div>
+            <div class="field"><label for="contact-email">Email Address</label><input id="contact-email" type="email"></div>
+            <div class="field"><label for="contact-address1">Street Address</label><input id="contact-address1" type="text"></div>
+            <div class="field"><label for="contact-city-state-zip">City, State &amp; ZIP</label><input id="contact-city-state-zip" type="text"></div>
+          </div>
+          <div class="field" style="margin-top:0.75rem;">
+            <label for="contact-grubhub-url">Central Grubhub Ordering URL (updates all Order Online buttons)</label>
+            <input id="contact-grubhub-url" type="url" placeholder="https://www.grubhub.com/restaurant/...">
+          </div>
+          <div class="field" style="margin-top:0.75rem;">
+            <label for="contact-directions-note">Directions &amp; Transit Note (shown on Visit page)</label>
+            <textarea id="contact-directions-note" rows="2"></textarea>
+          </div>
+          <div class="form-grid-2" style="margin-top:0.75rem;">
+            <div class="field"><label for="contact-directions-url">Google Maps Directions Link</label><input id="contact-directions-url" type="url"></div>
+            <div class="field"><label for="contact-maps-embed">Google Maps Embed URL</label><input id="contact-maps-embed" type="url"></div>
+            <div class="field"><label for="contact-ig">Instagram URL</label><input id="contact-ig" type="url"></div>
+            <div class="field"><label for="contact-fb">Facebook URL</label><input id="contact-fb" type="url"></div>
+            <div class="field"><label for="contact-tt">TikTok URL</label><input id="contact-tt" type="url"></div>
+            <div class="field"><label for="contact-yelp">Yelp URL</label><input id="contact-yelp" type="url"></div>
+          </div>
+          <div class="panel-actions">
+            <button id="btn-save-contact" type="button" class="btn btn-primary">Save Contact &amp; Location Draft</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. WEBSITE PAGES -->
+      <section id="sec-pages" class="admin-panel">
+        <div class="card">
+          <h2>Home Page Sections (Show / Hide)</h2>
+          <div class="checkbox-grid">
+            <label class="check-row"><input id="pg-home-sec-banner" type="checkbox"> Announcement Banner</label>
+            <label class="check-row"><input id="pg-home-sec-hero" type="checkbox"> Hero Banner</label>
+            <label class="check-row"><input id="pg-home-sec-promos" type="checkbox"> Promotions Section</label>
+            <label class="check-row"><input id="pg-home-sec-featured" type="checkbox"> Featured Menu Items</label>
+            <label class="check-row"><input id="pg-home-sec-history" type="checkbox"> Four Generations History</label>
+            <label class="check-row"><input id="pg-home-sec-bios" type="checkbox"> Staff &amp; Family Bios</label>
+            <label class="check-row"><input id="pg-home-sec-gallery" type="checkbox"> Photo Gallery</label>
+            <label class="check-row"><input id="pg-home-sec-hours" type="checkbox"> Hours &amp; Visit Strip</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Menu Page Content &amp; Sections</h2>
+          <div class="form-grid-2">
+            <div class="field"><label for="pg-menu-eyebrow">Menu Eyebrow</label><input id="pg-menu-eyebrow" type="text"></div>
+            <div class="field"><label for="pg-menu-heading">Menu Heading</label><input id="pg-menu-heading" type="text"></div>
+          </div>
+          <div class="field" style="margin-top:0.75rem;"><label for="pg-menu-desc">Menu Intro Description</label><textarea id="pg-menu-desc" rows="2"></textarea></div>
+          <div class="field" style="margin-top:0.75rem;">
+            <label for="pg-menu-hero-img">Menu Banner Photo (optional)</label>
+            <div class="input-with-btn">
+              <input id="pg-menu-hero-img" type="text">
+              <button type="button" class="btn btn-secondary btn-sm js-pick-media" data-target="pg-menu-hero-img">Choose / Upload</button>
+            </div>
+          </div>
+          <div class="field" style="margin-top:0.75rem;"><label for="pg-menu-footer-note">Menu Bottom Note / Allergy Disclaimer</label><input id="pg-menu-footer-note" type="text"></div>
+          <div class="check-inline-row" style="margin-top:0.75rem;">
+            <label class="check-row"><input id="pg-menu-sec-banner" type="checkbox"> Announcement Banner</label>
+            <label class="check-row"><input id="pg-menu-sec-promos" type="checkbox"> Specials Strip</label>
+            <label class="check-row"><input id="pg-menu-sec-items" type="checkbox"> Menu Categories &amp; Items</label>
+            <label class="check-row"><input id="pg-menu-sec-cta" type="checkbox"> Bottom Order Banner</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Visit Page Content, Sections &amp; Practical Visitor Info</h2>
+          <div class="form-grid-2">
+            <div class="field"><label for="pg-visit-eyebrow">Visit Eyebrow</label><input id="pg-visit-eyebrow" type="text"></div>
+            <div class="field"><label for="pg-visit-heading">Visit Heading</label><input id="pg-visit-heading" type="text"></div>
+          </div>
+          <div class="field" style="margin-top:0.75rem;"><label for="pg-visit-desc">Visit Intro Description</label><textarea id="pg-visit-desc" rows="2"></textarea></div>
+          <div class="field" style="margin-top:0.75rem;">
+            <label for="pg-visit-hero-img">Visit Banner Photo (optional)</label>
+            <div class="input-with-btn">
+              <input id="pg-visit-hero-img" type="text">
+              <button type="button" class="btn btn-secondary btn-sm js-pick-media" data-target="pg-visit-hero-img">Choose / Upload</button>
+            </div>
+          </div>
+          <div class="check-inline-row" style="margin-top:0.75rem;">
+            <label class="check-row"><input id="pg-visit-sec-banner" type="checkbox"> Announcement Banner</label>
+            <label class="check-row"><input id="pg-visit-sec-hours" type="checkbox"> Hours &amp; Address Card</label>
+            <label class="check-row"><input id="pg-visit-sec-map" type="checkbox"> Google Map</label>
+            <label class="check-row"><input id="pg-visit-sec-practical" type="checkbox"> Visitor Info Cards</label>
+            <label class="check-row"><input id="pg-visit-sec-cta" type="checkbox"> Bottom Order Banner</label>
+          </div>
+          <hr class="sep">
+          <h3>Practical Visitor Information Cards</h3>
+          <div id="pg-visit-practical-list" class="stack-list"></div>
+          <button id="btn-add-practical" type="button" class="btn btn-secondary btn-sm" style="margin-top:0.75rem;">+ Add Visitor Info Card</button>
+
+          <div class="panel-actions">
+            <button id="btn-save-pages" type="button" class="btn btn-primary">Save Pages Draft</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. WEBSITE SETTINGS -->
+      <section id="sec-settings" class="admin-panel">
+        <div class="card">
+          <h2>SEO Titles &amp; Descriptions</h2>
+          <div class="form-grid-2">
+            <div class="field"><label for="set-home-seo-title">Home SEO Title</label><input id="set-home-seo-title" type="text"></div>
+            <div class="field"><label for="set-home-seo-desc">Home Meta Description</label><input id="set-home-seo-desc" type="text"></div>
+            <div class="field"><label for="set-menu-seo-title">Menu SEO Title</label><input id="set-menu-seo-title" type="text"></div>
+            <div class="field"><label for="set-menu-seo-desc">Menu Meta Description</label><input id="set-menu-seo-desc" type="text"></div>
+            <div class="field"><label for="set-visit-seo-title">Visit SEO Title</label><input id="set-visit-seo-title" type="text"></div>
+            <div class="field"><label for="set-visit-seo-desc">Visit Meta Description</label><input id="set-visit-seo-desc" type="text"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Sitewide Announcement Banner, Grubhub &amp; Favicon</h2>
+          <label class="check-row"><input id="set-ann-enabled" type="checkbox"> Enable Announcement Banner at top of public site</label>
+          <div class="form-grid-3" style="margin-top:0.5rem;">
+            <div class="field"><label for="set-ann-text">Banner Message</label><input id="set-ann-text" type="text"></div>
+            <div class="field"><label for="set-ann-link-text">Button Label</label><input id="set-ann-link-text" type="text"></div>
+            <div class="field"><label for="set-ann-link-url">Button URL (defaults to Grubhub if blank)</label><input id="set-ann-link-url" type="url"></div>
+          </div>
+          <div class="form-grid-2" style="margin-top:0.75rem;">
+            <div class="field"><label for="set-grubhub-url">Grubhub Ordering URL</label><input id="set-grubhub-url" type="url"></div>
+            <div class="field"><label for="set-footer-tagline">Footer Tagline</label><input id="set-footer-tagline" type="text"></div>
+          </div>
+          <div class="field-media-row" style="margin-top:0.75rem;">
+            <img id="set-favicon-preview" class="thumb-preview" src="/assets/images/happs-logo.svg" alt="Favicon">
+            <div class="field flex-1">
+              <label for="set-favicon-url">Favicon URL</label>
+              <div class="input-with-btn">
+                <input id="set-favicon-url" type="text">
+                <button type="button" class="btn btn-secondary btn-sm js-pick-media" data-target="set-favicon-url" data-preview="set-favicon-preview">Choose / Upload</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button id="btn-save-settings" type="button" class="btn btn-primary">Save Settings Draft</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. PUBLISHING -->
+      <section id="sec-publishing" class="admin-panel">
+        <div class="card">
+          <h2>Draft, Preview &amp; Publish Controls</h2>
+          <div class="pub-summary">
+            <div><strong>Website Visibility:</strong> <span id="pub-site-status-badge" class="status-pill">—</span></div>
+            <div><strong>Draft State:</strong> <span id="pub-draft-badge" class="status-pill">—</span></div>
+            <div><strong>Last Published:</strong> <span id="pub-last-at">—</span> by <span id="pub-last-by">—</span></div>
+          </div>
+          <div class="field" style="margin-top:1rem;">
+            <label for="pub-note">Revision Note (optional)</label>
+            <input id="pub-note" type="text" placeholder="e.g., Updated breakfast prices and summer hours">
+          </div>
+          <div class="btn-row" style="margin-top:1rem;">
+            <button id="btn-pub-save-draft" type="button" class="btn btn-outline">Save Current Draft</button>
+            <button id="btn-pub-preview" type="button" class="btn btn-secondary">Open Live Draft Preview</button>
+            <button id="btn-pub-publish" type="button" class="btn btn-gold">Publish Changes Live</button>
+            <button id="btn-pub-unpublish" type="button" class="btn btn-danger">Unpublish Website</button>
+            <button id="btn-pub-republish" type="button" class="btn btn-primary hidden">Put Website Back Online</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Published Revision History (Restore Previous Version)</h2>
+          <div id="revisions-list" class="stack-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared Media Picker Modal -->
+  <div id="media-picker-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="media-picker-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="media-picker-title">Choose or Upload an Image</h2>
+        <button id="media-picker-close" type="button" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="picker-upload-bar">
+          <label class="btn btn-secondary btn-sm" for="media-picker-upload">Upload New Image</label>
+          <input id="media-picker-upload" type="file" accept="image/*" class="hidden">
+          <span class="help-text">Click any image below to select it.</span>
+        </div>
+        <div id="media-picker-grid" class="media-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>

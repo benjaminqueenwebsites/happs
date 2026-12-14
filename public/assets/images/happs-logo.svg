@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" role="img" aria-label="Happ's Luncheonette Since 1962">
+  <rect x="3" y="3" width="314" height="114" rx="14" fill="#123C36" stroke="#C29E4F" stroke-width="4"/>
+  <rect x="10" y="10" width="300" height="100" rx="9" fill="none" stroke="#C29E4F" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="42" cy="60" r="18" fill="#45436A" stroke="#C29E4F" stroke-width="2"/>
+  <text x="42" y="65" text-anchor="middle" fill="#FAF6EE" font-family="Georgia, serif" font-size="13" font-weight="bold">62</text>
+  <text x="176" y="54" text-anchor="middle" fill="#FAF6EE" font-family="Georgia, serif" font-size="34" font-weight="bold" letter-spacing="1.5">HAPP'S</text>
+  <text x="176" y="77" text-anchor="middle" fill="#C29E4F" font-family="Georgia, serif" font-size="13" font-weight="bold" letter-spacing="3.5">LUNCHEONETTE</text>
+  <text x="176" y="97" text-anchor="middle" fill="#E5D4A6" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" letter-spacing="2.2">SINCE 1962 • PHILADELPHIA</text>
+</svg>

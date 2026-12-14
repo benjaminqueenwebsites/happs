@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Happ's Luncheonette — Philadelphia, PA</title>
+  <meta name="description" content="Explore breakfast sandwiches, lunch sandwiches, burgers, cheesesteaks, and hoagies at Happ's Luncheonette on Frankford Ave.">
+  <link id="site-favicon" rel="icon" href="/assets/images/happs-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="menu">
+  <div id="preview-bar" class="preview-bar hidden">
+    <span><strong>CMS DRAFT PREVIEW</strong> — Viewing unpublished changes.</span>
+    <a href="/admin/dashboard.html">Return to Owner CMS</a>
+  </div>
+
+  <div id="announcement-banner" class="announcement-banner hidden">
+    <div class="container announcement-inner">
+      <p id="announcement-text"></p>
+      <a id="announcement-link" class="announcement-link hidden" href="#" target="_blank" rel="noopener noreferrer">Order Online</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link js-internal-link" href="/" aria-label="Happ's Luncheonette Home">
+        <img class="brand-logo js-brand-logo" src="/assets/images/happs-logo.svg" alt="Happ's Luncheonette, Since 1962">
+        <div class="brand-text">
+          <span class="brand-name js-business-name">Happ's Luncheonette</span>
+          <span class="brand-sub js-business-tagline">Since 1962 • 1862 Frankford Ave</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link js-internal-link" href="/">Home</a></li>
+          <li><a class="nav-link is-active js-internal-link" href="/menu.html">Menu</a></li>
+          <li><a class="nav-link js-internal-link" href="/visit.html">Visit &amp; Hours</a></li>
+        </ul>
+        <div class="nav-cta-group">
+          <a class="btn btn-gold btn-sm js-order-online" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div class="page-banner-copy">
+          <p class="eyebrow js-menu-eyebrow">Made Fresh to Order • Tue–Sun 8 AM–3 PM</p>
+          <h1 class="page-title js-menu-heading">The Luncheonette Menu</h1>
+          <p class="page-desc js-menu-description">Classic Philadelphia breakfast and lunch prepared fresh at our walk-up griddle. Call (215) 739-6542 or order ahead on Grubhub.</p>
+          <div class="page-banner-actions">
+            <a class="btn btn-gold js-order-online" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online on Grubhub</a>
+            <a class="btn btn-cream-outline js-phone-link" href="tel:+12157396542">Call <span class="js-phone-text">(215) 739-6542</span></a>
+          </div>
+        </div>
+        <div id="menu-hero-photo-wrap" class="page-banner-photo hidden">
+          <img id="menu-hero-photo-img" src="" alt="Happ's Luncheonette food">
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-menu-promotions" class="section section-alt hidden">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Today at the Griddle</p>
+          <h2 class="section-title">Daily &amp; Seasonal Specials</h2>
+        </div>
+        <div id="menu-promotions-grid" class="promo-grid"></div>
+      </div>
+    </section>
+
+    <section id="sec-menu-items" class="section">
+      <div class="container">
+        <div class="menu-controls">
+          <div id="menu-category-tabs" class="category-tabs" role="navigation" aria-label="Menu categories"></div>
+        </div>
+
+        <div id="menu-board-root" class="menu-board-root">
+          <p class="loading-note">Loading luncheonette menu...</p>
+        </div>
+
+        <p class="menu-footer-note js-menu-footer-note">
+          Prices and availability are subject to change. Please let our counter staff know about any food allergies before ordering.
+        </p>
+      </div>
+    </section>
+
+    <section id="sec-menu-cta" class="section section-alt">
+      <div class="container order-banner-card">
+        <div>
+          <p class="section-eyebrow">Fast Walk-Up Pickup</p>
+          <h2 class="card-title">Ready to Order?</h2>
+          <p>Place your takeout order ahead on Grubhub or call the counter at <a class="js-phone-link js-phone-text" href="tel:+12157396542">(215) 739-6542</a>.</p>
+        </div>
+        <div class="order-banner-actions">
+          <a class="btn btn-gold js-order-online" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online</a>
+          <a class="btn btn-green-outline js-internal-link" href="/visit.html">Hours &amp; Directions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo js-brand-logo" src="/assets/images/happs-logo.svg" alt="Happ's Luncheonette, Since 1962">
+        <p class="footer-tagline js-footer-tagline">Four generations at the griddle. Proudly serving Philadelphia since 1962.</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Visit &amp; Contact</h3>
+        <p class="js-full-address">1862 Frankford Ave, Philadelphia, PA 19125</p>
+        <p><a class="js-phone-link js-phone-text" href="tel:+12157396542">(215) 739-6542</a></p>
+        <p id="footer-email-wrap" class="hidden"><a id="footer-email-link" href=""></a></p>
+        <div id="footer-social-links" class="footer-social hidden"></div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Hours</h3>
+        <p>Tuesday – Sunday: 8:00 AM – 3:00 PM</p>
+        <p>Monday: Closed</p>
+        <p class="footer-links-inline">
+          <a class="js-internal-link" href="/">Home</a> • <a class="js-internal-link" href="/menu.html">Menu</a> • <a class="js-internal-link" href="/visit.html">Visit</a> • <a class="js-order-online" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; <span id="footer-year"></span> <span class="js-business-name">Happ's Luncheonette</span>. All rights reserved.</span>
+        <a class="footer-admin-link" href="/admin/login.html">Owner Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/menu.js"></script>
+</body>
+</html>

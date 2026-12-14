@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit Us &amp; Hours | Happ's Luncheonette — 1862 Frankford Ave</title>
+  <meta name="description" content="Visit Happ's Luncheonette at 1862 Frankford Ave, Philadelphia, PA 19125. Open Tuesday–Sunday 8 AM–3 PM, Closed Monday. Call (215) 739-6542.">
+  <link id="site-favicon" rel="icon" href="/assets/images/happs-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="visit">
+  <div id="preview-bar" class="preview-bar hidden">
+    <span><strong>CMS DRAFT PREVIEW</strong> — Viewing unpublished changes.</span>
+    <a href="/admin/dashboard.html">Return to Owner CMS</a>
+  </div>
+
+  <div id="announcement-banner" class="announcement-banner hidden">
+    <div class="container announcement-inner">
+      <p id="announcement-text"></p>
+      <a id="announcement-link" class="announcement-link hidden" href="#" target="_blank" rel="noopener noreferrer">Order Online</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link js-internal-link" href="/" aria-label="Happ's Luncheonette Home">
+        <img class="brand-logo js-brand-logo" src="/assets/images/happs-logo.svg" alt="Happ's Luncheonette, Since 1962">
+        <div class="brand-text">
+          <span class="brand-name js-business-name">Happ's Luncheonette</span>
+          <span class="brand-sub js-business-tagline">Since 1962 • 1862 Frankford Ave</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link js-internal-link" href="/">Home</a></li>
+          <li><a class="nav-link js-internal-link" href="/menu.html">Menu</a></li>
+          <li><a class="nav-link is-active js-internal-link" href="/visit.html">Visit &amp; Hours</a></li>
+        </ul>
+        <div class="nav-cta-group">
+          <a class="btn btn-gold btn-sm js-order-online" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div class="page-banner-copy">
+          <p class="eyebrow js-visit-eyebrow">1862 Frankford Ave • Philadelphia, PA 19125</p>
+          <h1 class="page-title js-visit-heading">Visit the Walk-Up Counter</h1>
+          <p class="page-desc js-visit-description">Stop by our Frankford Avenue window for takeout breakfast and lunch, call ahead, or order online through Grubhub.</p>
+          <div class="page-banner-actions">
+            <a class="btn btn-gold js-order-online" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online on Grubhub</a>
+            <a class="btn btn-cream-outline js-directions-link" href="https://www.google.com/maps/dir/?api=1&destination=1862+Frankford+Ave+Philadelphia+PA+19125" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            <a class="btn btn-cream-outline js-phone-link" href="tel:+12157396542">Call <span class="js-phone-text">(215) 739-6542</span></a>
+          </div>
+        </div>
+        <div id="visit-hero-photo-wrap" class="page-banner-photo hidden">
+          <img id="visit-hero-photo-img" src="" alt="Happ's Luncheonette storefront">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container visit-main-grid">
+        <div id="sec-visit-hours" class="card hours-card">
+          <div class="card-header-accent">
+            <p class="section-eyebrow">Counter Schedule &amp; Contact</p>
+            <h2 class="card-title">Hours &amp; Location</h2>
+          </div>
+
+          <div class="visit-detail-block">
+            <h3>Address</h3>
+            <p class="js-full-address">1862 Frankford Ave, Philadelphia, PA 19125</p>
+            <p class="visit-directions-note js-directions-note"></p>
+          </div>
+
+          <div class="visit-detail-block">
+            <h3>Phone &amp; Email</h3>
+            <p><a class="js-phone-link js-phone-text" href="tel:+12157396542">(215) 739-6542</a></p>
+            <p id="visit-email-wrap" class="hidden"><a id="visit-email-link" href=""></a></p>
+          </div>
+
+          <div class="visit-detail-block">
+            <h3>Weekly Hours</h3>
+            <ul id="visit-hours-list" class="hours-list"></ul>
+          </div>
+
+          <div id="visit-holiday-box" class="holiday-box hidden">
+            <strong id="visit-holiday-title">Holiday Schedule</strong>
+            <p id="visit-holiday-note"></p>
+          </div>
+
+          <div class="visit-card-actions">
+            <a class="btn btn-green js-directions-link" href="https://www.google.com/maps/dir/?api=1&destination=1862+Frankford+Ave+Philadelphia+PA+19125" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+            <a class="btn btn-gold js-order-online" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online</a>
+          </div>
+        </div>
+
+        <div id="sec-visit-map" class="card map-card">
+          <div class="card-header-accent">
+            <p class="section-eyebrow">Fishtown, Philadelphia</p>
+            <h2 class="card-title">Find Us on Frankford Ave</h2>
+          </div>
+          <div class="map-frame-wrap">
+            <iframe
+              id="google-map-iframe"
+              title="Happ's Luncheonette on Google Maps"
+              src="https://maps.google.com/maps?q=1862+Frankford+Ave,+Philadelphia,+PA+19125&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-visit-practical" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Good to Know</p>
+          <h2 class="section-title">Visitor Information</h2>
+        </div>
+        <div id="visit-practical-grid" class="practical-grid"></div>
+      </div>
+    </section>
+
+    <section id="sec-visit-cta" class="section">
+      <div class="container order-banner-card">
+        <div>
+          <p class="section-eyebrow">Skip the Line</p>
+          <h2 class="card-title">Order Ahead on Grubhub</h2>
+          <p>Order your favorite breakfast sandwich, burger, steak, or hoagie online for quick counter pickup.</p>
+        </div>
+        <div class="order-banner-actions">
+          <a class="btn btn-gold js-order-online" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online</a>
+          <a class="btn btn-green-outline js-internal-link" href="/menu.html">Browse Menu</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo js-brand-logo" src="/assets/images/happs-logo.svg" alt="Happ's Luncheonette, Since 1962">
+        <p class="footer-tagline js-footer-tagline">Four generations at the griddle. Proudly serving Philadelphia since 1962.</p>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Visit &amp; Contact</h3>
+        <p class="js-full-address">1862 Frankford Ave, Philadelphia, PA 19125</p>
+        <p><a class="js-phone-link js-phone-text" href="tel:+12157396542">(215) 739-6542</a></p>
+        <p id="footer-email-wrap" class="hidden"><a id="footer-email-link" href=""></a></p>
+        <div id="footer-social-links" class="footer-social hidden"></div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Hours</h3>
+        <p>Tuesday – Sunday: 8:00 AM – 3:00 PM</p>
+        <p>Monday: Closed</p>
+        <p class="footer-links-inline">
+          <a class="js-internal-link" href="/">Home</a> • <a class="js-internal-link" href="/menu.html">Menu</a> • <a class="js-internal-link" href="/visit.html">Visit</a> • <a class="js-order-online" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; <span id="footer-year"></span> <span class="js-business-name">Happ's Luncheonette</span>. All rights reserved.</span>
+        <a class="footer-admin-link" href="/admin/login.html">Owner Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/visit.js"></script>
+</body>
+</html>

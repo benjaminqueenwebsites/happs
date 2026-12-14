@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happ's Luncheonette | Walk-Up Breakfast &amp; Lunch Counter Since 1962</title>
+  <meta name="description" content="Family-run walk-up luncheonette at 1862 Frankford Ave, Philadelphia, PA 19125. Breakfast sandwiches, burgers, cheesesteaks, and hoagies since 1962. Open Tue–Sun 8 AM–3 PM.">
+  <link id="site-favicon" rel="icon" href="/assets/images/happs-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="home">
+  <div id="preview-bar" class="preview-bar hidden">
+    <span><strong>CMS DRAFT PREVIEW</strong> — Viewing unpublished changes.</span>
+    <a href="/admin/dashboard.html">Return to Owner CMS</a>
+  </div>
+
+  <div id="announcement-banner" class="announcement-banner hidden">
+    <div class="container announcement-inner">
+      <p id="announcement-text"></p>
+      <a id="announcement-link" class="announcement-link hidden" href="#" target="_blank" rel="noopener noreferrer">Order Online</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link js-internal-link" href="/" aria-label="Happ's Luncheonette Home">
+        <img class="brand-logo js-brand-logo" src="/assets/images/happs-logo.svg" alt="Happ's Luncheonette, Since 1962">
+        <div class="brand-text">
+          <span class="brand-name js-business-name">Happ's Luncheonette</span>
+          <span class="brand-sub js-business-tagline">Since 1962 • 1862 Frankford Ave</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active js-internal-link" href="/">Home</a></li>
+          <li><a class="nav-link js-internal-link" href="/menu.html">Menu</a></li>
+          <li><a class="nav-link js-internal-link" href="/visit.html">Visit &amp; Hours</a></li>
+        </ul>
+        <div class="nav-cta-group">
+          <a class="btn btn-gold btn-sm js-order-online" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="sec-hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow js-hero-eyebrow">1862 Frankford Ave • Walk-Up Luncheonette • Est. 1962</p>
+          <h1 class="hero-title js-hero-headline">Hot Off the Griddle on Frankford Ave Since 1962.</h1>
+          <p class="hero-desc js-hero-description">
+            Happ's Luncheonette is a family-run walk-up luncheonette and takeout lunch counter in Philadelphia serving classic breakfast sandwiches, hand-pressed burgers, cheesesteaks, and hoagies made fresh to order.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-gold js-order-online js-cta-order-label" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online</a>
+            <a class="btn btn-green-outline js-internal-link js-cta-menu-label" href="/menu.html">See Full Menu</a>
+            <a class="btn btn-purple-outline js-directions-link js-cta-directions-label" href="https://www.google.com/maps/dir/?api=1&destination=1862+Frankford+Ave+Philadelphia+PA+19125" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            <a class="btn btn-cream-outline js-phone-link js-cta-call-label" href="tel:+12157396542">Call Now</a>
+          </div>
+
+          <div class="hero-quick-facts">
+            <div class="fact-chip">
+              <span class="fact-label">Counter Hours</span>
+              <span class="fact-value">Tue–Sun: 8 AM – 3 PM <span class="muted">(Closed Mon)</span></span>
+            </div>
+            <div class="fact-chip">
+              <span class="fact-label">Walk-Up Window</span>
+              <span class="fact-value js-full-address">1862 Frankford Ave, Philadelphia, PA 19125</span>
+            </div>
+            <div class="fact-chip">
+              <span class="fact-label">Phone Orders</span>
+              <span class="fact-value"><a class="js-phone-link js-phone-text" href="tel:+12157396542">(215) 739-6542</a></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <div id="hero-photo-wrap" class="hero-photo-wrap hidden">
+              <img id="hero-photo-img" src="" alt="Happ's Luncheonette walk-up counter">
+              <p id="hero-photo-caption" class="photo-caption"></p>
+            </div>
+            <div id="hero-emblem-card" class="hero-emblem-card">
+              <img class="emblem-logo js-brand-logo" src="/assets/images/happs-logo.svg" alt="Happ's Luncheonette, Since 1962">
+              <div class="emblem-divider"></div>
+              <p class="emblem-badge">Family-Owned Walk-Up Counter</p>
+              <p class="emblem-details">Breakfast Sandwiches • Burgers • Steaks • Hoagies</p>
+              <p class="emblem-address js-full-address">1862 Frankford Ave, Philadelphia, PA 19125</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-promotions" class="section section-alt hidden">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Fresh From the Counter</p>
+          <h2 class="section-title js-promo-heading">Counter Specials &amp; Announcements</h2>
+        </div>
+        <div id="home-promotions-grid" class="promo-grid"></div>
+      </div>
+    </section>
+
+    <section id="sec-featured-menu" class="section">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="section-eyebrow">Straight Off the Flat-Top</p>
+            <h2 class="section-title js-featured-heading">Counter Favorites</h2>
+            <p class="section-subtitle js-featured-subheading">Made fresh to order at the flat-top every morning and afternoon.</p>
+          </div>
+          <a class="btn btn-green js-internal-link" href="/menu.html">View Full Menu</a>
+        </div>
+        <div id="home-featured-grid" class="featured-menu-grid">
+          <p class="loading-note">Loading counter favorites...</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-family-history" class="section section-heritage">
+      <div class="container heritage-grid">
+        <div class="heritage-copy">
+          <p class="section-eyebrow js-about-eyebrow">Family History • Est. 1962</p>
+          <h2 class="section-title js-about-heading">Four Generations at the Griddle</h2>
+          <p class="heritage-lead js-about-lead">
+            Since 1962, the Happ family has been firing up the flat-top at 1862 Frankford Avenue—serving honest Philadelphia breakfast and lunch to neighbors, tradespeople, and families.
+          </p>
+          <p class="heritage-body js-about-story">
+            For more than sixty years and four generations, Happ's Luncheonette has remained a neighborhood anchor on Frankford Avenue. While the block around us has evolved, our walk-up window and takeout counter stay true to what made Happ's a staple: fresh eggs cracked to order, seasoned steaks chopped on hot steel, crisp hoagie rolls, and friendly counter service from our family to yours.
+          </p>
+          <p class="heritage-meta js-about-desc"></p>
+        </div>
+
+        <div class="heritage-visual">
+          <div id="about-photo-card" class="framed-photo-card hidden">
+            <img id="about-photo-img" src="" alt="Happ family luncheonette history">
+            <p id="about-photo-caption" class="photo-caption"></p>
+          </div>
+          <div id="about-plaque-card" class="heritage-plaque">
+            <span class="plaque-year">EST. 1962</span>
+            <h3 class="plaque-title">60+ Years on Frankford Ave</h3>
+            <p class="plaque-text">Four generations of neighborhood hospitality, classic Philly breakfast rolls, and flat-top lunches.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="sec-staff-bios" class="container staff-bios-wrap hidden">
+        <h3 class="subsection-title">Meet the Family &amp; Counter Crew</h3>
+        <div id="home-staff-grid" class="staff-grid"></div>
+      </div>
+    </section>
+
+    <section id="sec-gallery" class="section hidden">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">From 1862 Frankford Ave</p>
+          <h2 class="section-title js-gallery-heading">At the Lunch Counter</h2>
+          <p class="section-subtitle js-gallery-subheading">Snapshots from 1862 Frankford Ave, our griddle, and neighborhood regulars.</p>
+        </div>
+        <div id="home-gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section id="sec-hours-visit" class="section section-alt">
+      <div class="container visit-strip-grid">
+        <div class="card hours-card">
+          <div class="card-header-accent">
+            <p class="section-eyebrow">Walk-Up Counter Hours</p>
+            <h2 class="card-title">When the Griddle Is Hot</h2>
+          </div>
+          <ul id="home-hours-list" class="hours-list"></ul>
+          <div id="home-holiday-box" class="holiday-box hidden">
+            <strong id="home-holiday-title">Holiday Schedule</strong>
+            <p id="home-holiday-note"></p>
+          </div>
+        </div>
+
+        <div class="card visit-cta-card">
+          <p class="section-eyebrow">Visit or Order Ahead</p>
+          <h2 class="card-title">Stop by Frankford Ave Today</h2>
+          <p class="visit-address-line js-full-address">1862 Frankford Ave, Philadelphia, PA 19125</p>
+          <p class="visit-phone-line">Phone: <a class="js-phone-link js-phone-text" href="tel:+12157396542">(215) 739-6542</a></p>
+          <p class="visit-blurb">Walk up to the window for fast neighborhood takeout, call in your order, or order online through Grubhub.</p>
+          <div class="visit-cta-buttons">
+            <a class="btn btn-gold js-order-online" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online on Grubhub</a>
+            <a class="btn btn-green-outline js-directions-link" href="https://www.google.com/maps/dir/?api=1&destination=1862+Frankford+Ave+Philadelphia+PA+19125" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            <a class="btn btn-purple-outline js-internal-link" href="/visit.html">Map &amp; Visitor Info</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo js-brand-logo" src="/assets/images/happs-logo.svg" alt="Happ's Luncheonette, Since 1962">
+        <p class="footer-tagline js-footer-tagline">Four generations at the griddle. Proudly serving Philadelphia since 1962.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Visit &amp; Contact</h3>
+        <p class="js-full-address">1862 Frankford Ave, Philadelphia, PA 19125</p>
+        <p><a class="js-phone-link js-phone-text" href="tel:+12157396542">(215) 739-6542</a></p>
+        <p id="footer-email-wrap" class="hidden"><a id="footer-email-link" href=""></a></p>
+        <div id="footer-social-links" class="footer-social hidden"></div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Hours</h3>
+        <p>Tuesday – Sunday: 8:00 AM – 3:00 PM</p>
+        <p>Monday: Closed</p>
+        <p class="footer-links-inline">
+          <a class="js-internal-link" href="/">Home</a> • <a class="js-internal-link" href="/menu.html">Menu</a> • <a class="js-internal-link" href="/visit.html">Visit</a> • <a class="js-order-online" href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; <span id="footer-year"></span> <span class="js-business-name">Happ's Luncheonette</span>. All rights reserved.</span>
+        <a class="footer-admin-link" href="/admin/login.html">Owner Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>
