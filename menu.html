@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | Happ's Luncheonette · Fishtown, Philadelphia</title>
+  <meta
+    name="description"
+    content="View the menu for Happ's Luncheonette at 1862 Frankford Ave in Fishtown: breakfast sandwiches, lunch sandwiches, burgers, steaks, and hoagies."
+  />
+  <meta property="og:title" content="Menu | Happ's Luncheonette" />
+  <meta
+    property="og:description"
+    content="Breakfast sandwiches and lunch sandwiches with pricing, plus counter info for burgers, steaks, and hoagies at 1862 Frankford Ave."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to menu</a>
+
+  <div class="ticker-bar">
+    <div class="container ticker-inner">
+      <span>1862 Frankford Ave · Fishtown, Philadelphia</span>
+      <span class="ticker-status">
+        <span class="status-dot" data-status-dot aria-hidden="true"></span>
+        <span data-live-status>Tue–Sun 8:00 AM – 3:00 PM · Closed Monday</span>
+      </span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="index.html">
+        <span class="brand-name">Happ's Luncheonette</span>
+        <span class="brand-sub">Walk-Up Counter · Fishtown, Phila.</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="primary-nav-drawer"
+      >
+        Menu ☰
+      </button>
+
+      <div class="nav-wrap" id="primary-nav-drawer" data-nav-drawer>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="index.html#about">Story</a>
+          <a class="nav-link" href="menu.html" aria-current="page">Menu</a>
+          <a class="nav-link" href="visit.html">Visit</a>
+        </nav>
+        <a
+          class="btn btn-red btn-sm"
+          data-grubhub-link
+          href="https://www.grubhub.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Order Online ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <p class="mono-label">Walk-Up Window &amp; Grubhub Pickup</p>
+        <h1 class="section-heading">Counter Menu</h1>
+        <p>
+          Walk up to order at 1862 Frankford Ave, call <a data-phone-link href="tel:+12157396542">(215) 739-6542</a>,
+          or order ahead for pickup through Grubhub.
+        </p>
+      </div>
+    </section>
+
+    <div class="menu-toolbar" aria-label="Filter menu categories">
+      <div class="container menu-toolbar-inner">
+        <div class="filter-pills" role="group" aria-label="Menu categories">
+          <button type="button" class="pill-btn" data-filter-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="pill-btn" data-filter-cat="breakfast" aria-pressed="false">Breakfast</button>
+          <button type="button" class="pill-btn" data-filter-cat="lunch" aria-pressed="false">Lunch</button>
+          <button type="button" class="pill-btn" data-filter-cat="burgers" aria-pressed="false">Burgers</button>
+          <button type="button" class="pill-btn" data-filter-cat="steaks" aria-pressed="false">Steaks</button>
+          <button type="button" class="pill-btn" data-filter-cat="hoagies" aria-pressed="false">Hoagies</button>
+        </div>
+
+        <label class="sr-only" for="menu-search-input">Search menu items</label>
+        <input
+          id="menu-search-input"
+          class="menu-search"
+          type="search"
+          placeholder="Filter sandwiches (e.g. bacon, club)..."
+          data-menu-search
+        />
+      </div>
+    </div>
+
+    <div class="container menu-sections" data-menu-sections>
+      <section class="menu-board" id="breakfast">
+        <div class="menu-board-header">
+          <h2 class="menu-board-title">Breakfast Sandwiches</h2>
+          <span class="menu-board-sub">Choice of bread · Cooked to order</span>
+        </div>
+        <div class="menu-items-grid">
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Egg &amp; Cheese Sandwich <span class="popular-tag">Popular</span></span><span class="menu-item-dots"></span><span class="menu-item-price">$7.00</span></div><p class="menu-item-desc">Choice of bread.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Egg White &amp; Cheese Sandwich</span><span class="menu-item-dots"></span><span class="menu-item-price">$9.00</span></div><p class="menu-item-desc">Choice of bread.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Sausage, Egg &amp; Cheese Sandwich</span><span class="menu-item-dots"></span><span class="menu-item-price">$9.00</span></div><p class="menu-item-desc">Choice of bread.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Bacon, Egg &amp; Cheese Sandwich <span class="popular-tag">Popular</span></span><span class="menu-item-dots"></span><span class="menu-item-price">$9.00</span></div><p class="menu-item-desc">Choice of bread.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Turkey Bacon, Egg &amp; Cheese Sandwich</span><span class="menu-item-dots"></span><span class="menu-item-price">$9.00</span></div><p class="menu-item-desc">Choice of bread.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Ham, Egg &amp; Cheese Sandwich</span><span class="menu-item-dots"></span><span class="menu-item-price">$9.00</span></div><p class="menu-item-desc">Choice of bread.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Hot Sausage, Egg &amp; Cheese Sandwich <span class="popular-tag">Popular</span></span><span class="menu-item-dots"></span><span class="menu-item-price">$10.00</span></div><p class="menu-item-desc">Choice of bread.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Steak, Egg &amp; Cheese Sandwich</span><span class="menu-item-dots"></span><span class="menu-item-price">$10.00</span></div><p class="menu-item-desc">Choice of bread.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Chicken, Egg &amp; Cheese Sandwich</span><span class="menu-item-dots"></span><span class="menu-item-price">$10.00</span></div><p class="menu-item-desc">Choice of bread.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Egg &amp; Cheese Burger</span><span class="menu-item-dots"></span><span class="menu-item-price">$10.00</span></div><p class="menu-item-desc">Burger patty, egg, and cheese on a bun.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Muffin</span><span class="menu-item-dots"></span><span class="menu-item-price">$3.00</span></div><p class="menu-item-desc">Corn or blueberry.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Extra Turkey Bacon or Bacon</span><span class="menu-item-dots"></span><span class="menu-item-price">$3.00</span></div><p class="menu-item-desc">Add extra slices of bacon or turkey bacon.</p></article>
+        </div>
+      </section>
+
+      <section class="menu-board" id="lunch">
+        <div class="menu-board-header">
+          <h2 class="menu-board-title">Lunch Sandwiches</h2>
+          <span class="menu-board-sub">Lunch counter classics</span>
+        </div>
+        <div class="menu-items-grid">
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Grilled Cheese</span><span class="menu-item-dots"></span><span class="menu-item-price">$5.00</span></div><p class="menu-item-desc">Choose a toast.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Grilled Ham &amp; Cheese</span><span class="menu-item-dots"></span><span class="menu-item-price">$9.00</span></div><p class="menu-item-desc">Choice of bread.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">TB.L.T.</span><span class="menu-item-dots"></span><span class="menu-item-price">$9.00</span></div><p class="menu-item-desc">Turkey bacon, choice of bread.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Hot Sausage &amp; Cheese</span><span class="menu-item-dots"></span><span class="menu-item-price">$9.00</span></div><p class="menu-item-desc">Choice of bread.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Ham &amp; Cheese</span><span class="menu-item-dots"></span><span class="menu-item-price">$8.00</span></div><p class="menu-item-desc">White or wheat, cheese, lettuce, tomato, onion.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Ham &amp; Cheese Club</span><span class="menu-item-dots"></span><span class="menu-item-price">$9.00</span></div><p class="menu-item-desc">White or wheat toast with bacon or turkey bacon, lettuce, and tomato.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Tuna</span><span class="menu-item-dots"></span><span class="menu-item-price">$8.00</span></div><p class="menu-item-desc">White or wheat toast, cheese, lettuce, tomato.</p></article>
+          <article class="menu-item"><div class="menu-item-row"><span class="menu-item-name">Tuna Cheese Club</span><span class="menu-item-dots"></span><span class="menu-item-price">$9.00</span></div><p class="menu-item-desc">White or wheat, lettuce, tomato, bacon or turkey bacon.</p></article>
+        </div>
+      </section>
+    </div>
+
+    <section class="section-rule section-rule--tight">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to Place Your Order?</h2>
+            <p>
+              Orders placed online are fulfilled through Happ's Grubhub page. You can also walk right up to 1862 Frankford Ave.
+            </p>
+          </div>
+          <div class="cta-row">
+            <a
+              class="btn btn-red"
+              data-grubhub-link
+              href="https://www.grubhub.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Order Online on Grubhub ↗
+            </a>
+            <a class="btn btn-outline" data-phone-link href="tel:+12157396542">
+              Call (215) 739-6542
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Happ's Luncheonette</p>
+          <p>Family-run walk-up breakfast &amp; lunch counter in Fishtown, Philadelphia.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Pages</p>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">Four Generations Story</a></li>
+            <li><a href="menu.html">Full Menu</a></li>
+            <li><a href="visit.html">Visit, Hours &amp; Map</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Visit &amp; Call</p>
+          <ul class="footer-list">
+            <li>1862 Frankford Ave</li>
+            <li>Philadelphia, PA 19125</li>
+            <li><a data-phone-link href="tel:+12157396542">(215) 739-6542</a></li>
+            <li>Tue–Sun: 8 AM – 3 PM · Mon: Closed</li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Order &amp; Directions</p>
+          <ul class="footer-list">
+            <li>
+              <a data-grubhub-link href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">
+                Order on Grubhub ↗
+              </a>
+            </li>
+            <li>
+              <a
+                data-directions-link
+                href="https://www.google.com/maps/search/?api=1&query=1862+Frankford+Ave+Philadelphia+PA+19125"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Maps Directions ↗
+              </a>
+            </li>
+          </ul>
+          <ul class="footer-list" data-social-links aria-label="Social media"></ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> Happ's Luncheonette · Fishtown, Philadelphia</span>
+        <span>Walk-Up Window &amp; Grubhub Pickup</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Quick mobile actions">
+    <a data-phone-link href="tel:+12157396542">Call (215) 739-6542</a>
+    <a data-grubhub-link href="https://www.grubhub.com/" target="_blank" rel="noopener noreferrer">Order Online ↗</a>
+  </div>
+
+  <script src="data/site-content.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

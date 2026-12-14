@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Illustrated plate for Bacon, Egg and Cheese">
+  <rect width="800" height="600" fill="#ECE6D8"/>
+  <rect x="28" y="28" width="744" height="544" fill="none" stroke="#121110" stroke-width="4"/>
+  <circle cx="400" cy="275" r="145" fill="#FAF7F0" stroke="#121110" stroke-width="4"/>
+  <path d="M275 265 Q400 185 525 265 Z" fill="#121110"/>
+  <rect x="268" y="272" width="264" height="26" fill="#C8231A" stroke="#121110" stroke-width="3"/>
+  <rect x="275" y="302" width="250" height="32" rx="6" fill="#121110"/>
+  <text x="400" y="480" text-anchor="middle" font-family="Courier New, monospace" font-size="22" font-weight="bold" fill="#121110">BACON, EGG &amp; CHEESE</text>
+  <text x="400" y="514" text-anchor="middle" font-family="Courier New, monospace" font-size="16" fill="#4B4740">Photo placeholder · Replace with real photo</text>
+</svg>
